@@ -1,0 +1,18 @@
+[package]
+name = "_rust_engine"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Optional self-contained LLL/BKZ engine for pennylane-cryptanalysis"
+
+[lib]
+name = "_rust_engine"
+path = "src/lib.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+# abi3-py311: one wheel works for CPython >= 3.11 (the package's minimum).
+pyo3 = { version = "0.22", features = ["extension-module", "abi3-py311"] }
+
+[profile.release]
+opt-level = 3

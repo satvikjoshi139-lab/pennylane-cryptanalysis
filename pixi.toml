@@ -1,0 +1,26 @@
+[project]
+name = "pennylane-cryptanalysis"
+version = "0.1.0"
+platforms = ["win-64"]
+channels = [
+    "https://conda.modular.com/max/",
+    "conda-forge",
+]
+preview = ["pixi-build"]
+
+[dependencies]
+python = "3.12.*"
+pip = "*"
+setuptools = "*"
+wheel = "*"
+maturin = "*"
+
+[package]
+name = "pennylane-cryptanalysis"
+version = "0.1.0"
+
+[package.build]
+backend = { name = "pixi-build-python", version = "*" }
+
+[tasks]
+build = "python -m pip wheel --no-deps --no-build-isolation -w dist ."
