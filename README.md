@@ -6,18 +6,24 @@ endorsed by Xanadu.
 
 ## 1. Description
 
-* **ECDLP (paper #49)**: windowed Shor circuit for elliptic-curve discrete
+* **ECDLP (Häner et al., arXiv:2609.05625, 2026)**: windowed Shor circuit for elliptic-curve discrete
   logs, calibrated to Häner et al., arXiv:2609.05625 (IonQ, 2026). For
   secp256k1 at window size 16 it reproduces the paper's **1,462 logical qubits
   and ~39.0M Toffolis** (38,993,024). Other curves and window sizes are
   *extrapolations* and are labelled as such in `result.metadata["calibration"]`.
-* **LWE (paper #50)**: an *illustrative* hybrid-attack model. The uploaded paper
+* **LWE (ePrint 2023/1439)**: an *illustrative* hybrid-attack model. The reference paper
   ("Galactic quasi-polynomial quantum algorithms for integral and module
   lattices") gives only asymptotic bounds and says its algorithms are not
   practical for ML-KEM / ML-DSA, so this benchmark is **not a reproduction**
   and its numbers are not attack costs.
 
 ## 2. Installation
+
+```bash
+pip install pennylane-cryptanalysis
+```
+
+From source (development):
 
 ```bash
 pip install -e ".[dev]"          # pure Python, no Rust needed
@@ -50,25 +56,18 @@ PennyLane `>=0.44.0,<0.46.0` (tested with 0.45.1), Python `>=3.11`.
 
 ## 5. Notebook reproduction
 
-Notebooks arrive in Phase 4.
+Run the self-contained tutorial notebook [`examples/demo_cryptanalysis.ipynb`](examples/demo_cryptanalysis.ipynb):
+
+```bash
+jupyter notebook examples/demo_cryptanalysis.ipynb
+```
 
 ## 6. Status
 
-Phases 1 to 3 done. See `docs/MODEL_NOTES.md` for exactly what is calibrated
-and what is assumed.
+`v0.1.0` released on PyPI. Future Mojo 1.2.0 migration is tracked in `docs/ROADMAP.md`. See `docs/CALIBRATION.md` and `docs/MODEL_NOTES.md` for calibration details.
 
 ## Mojo extension status
 The `[mojo]` extra is experimental. Compilation has been verified on Linux; other platforms may require additional toolchain setup. The base install and `[rust]` extra are unaffected.
-
-## Verification Status (as of 2026-12-08)
-
-| Layer | Status | Verified on | Evidence |
-|-------|--------|-------------|----------|
-| Python + PennyLane estimator | PASSED | win32 | `pytest` 16 passed, 2 skipped |
-| Rust fallback | PASSED | win32 | `test_rust_fallback_message` PASSED |
-| Rust extension build | BUILT | win32 | `_rust_engine.pyd` present in `.venv` |
-| Mojo extension | NOT-APPLICABLE | win32 | `pip install mojo` / `pip install modular` failed (`No matching distribution` / `ResolutionImpossible`) |
-| Pixi wheel | FAILED | win32 | `pixi install` failed (`pixi-build` preview flag required) |
 
 The Rust extension ships pre-built. `pip install -e ".[rust]"` installs maturin for manual rebuilds via `maturin develop`; it does not auto-compile on install.
 
