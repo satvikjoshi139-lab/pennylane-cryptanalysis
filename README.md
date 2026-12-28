@@ -1,7 +1,7 @@
 # pennylane-cryptanalysis
 
 Resource-estimation toolkit for post-quantum cryptanalysis, built on
-`pennylane.estimator`. Standalone community plugin: not affiliated with or
+[`pennylane.estimator`](https://docs.pennylane.ai/en/stable/code/qml_estimator.html). Standalone community plugin: not affiliated with or
 endorsed by Xanadu.
 
 ## 1. Description
@@ -64,7 +64,7 @@ jupyter notebook examples/demo_cryptanalysis.ipynb
 
 ## 6. Status
 
-`v0.1.0` released on PyPI. Future Mojo 1.2.0 migration is tracked in `docs/ROADMAP.md`. See `docs/CALIBRATION.md` and `docs/MODEL_NOTES.md` for calibration details.
+`v0.1.0` released on PyPI. Future Mojo 1.2.0 migration is tracked in [`docs/ROADMAP.md`](docs/ROADMAP.md). See [`docs/CALIBRATION.md`](docs/CALIBRATION.md) and [`docs/MODEL_NOTES.md`](docs/MODEL_NOTES.md) for calibration details.
 
 ## Mojo extension status
 The `[mojo]` extra is experimental. Compilation has been verified on Linux; other platforms may require additional toolchain setup. The base install and `[rust]` extra are unaffected.
@@ -73,7 +73,7 @@ The Rust extension ships pre-built. `pip install -e ".[rust]"` installs maturin 
 
 ## Verification Status (as of 2026-12-08)
 
-This project is submitted as a **2-language toolkit** (Python + Rust on Windows). The Mojo extension ships as source and is tracked for future Linux verification — see `docs/ROADMAP.md`.
+This project is submitted as a **2-language toolkit** (Python + Rust on Windows). The Mojo extension ships as source and is tracked for future Linux verification — see [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 | Layer | win32 (native) | linux (WSL2 Ubuntu 22.04) | Evidence |
 |-------|----------------|---------------------------|----------|
@@ -85,6 +85,6 @@ This project is submitted as a **2-language toolkit** (Python + Rust on Windows)
 
 ### Known limitations
 
-- **Mojo is not built in this release.** The source ships in `mojo/` and requires migration to Mojo 1.2.0 `std.python` imports before it will compile. Tracked in `docs/ROADMAP.md` as v0.2 work.
+- **Mojo is not built in this release.** The source ships in [`mojo/`](mojo/) and requires migration to Mojo 1.2.0 `std.python` imports before it will compile. Tracked in [`docs/ROADMAP.md`](docs/ROADMAP.md) as v0.2 work.
 - **`[rust]` extra is for manual rebuilds only.** The wheel ships a pre-built `_rust_engine.pyd`. Running `pip install -e ".[rust]"` installs maturin but does not auto-invoke a build; run `maturin develop` to rebuild from source.
-- **Pixi build on win32 does not compile Mojo.** Mojo compilation requires a Linux environment (WSL2 works). See `docs/WSL_MOJO.md`.
+- **Pixi build on win32 does not compile Mojo.** Mojo compilation requires a Linux environment (WSL2 works). See [`docs/WSL_MOJO.md`](docs/WSL_MOJO.md).
